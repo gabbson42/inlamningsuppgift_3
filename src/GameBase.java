@@ -1,5 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class GameBase extends JFrame {
 
@@ -11,16 +14,7 @@ public class GameBase extends JFrame {
     JButton newGame = new JButton("New Game");
     JButton autoWin = new JButton("Auto Win");
 
-    JLabel winText = new JLabel("Congratulations, you win!");
-
-    JButton one = new JButton("1"); JButton two = new JButton("2");
-    JButton three = new JButton("3"); JButton four = new JButton("4");
-    JButton five = new JButton("5"); JButton six = new JButton("6");
-    JButton seven = new JButton("7"); JButton eight = new JButton("8");
-    JButton nine = new JButton("9"); JButton ten = new JButton("10");
-    JButton eleven = new JButton("11"); JButton twelve = new JButton("12");
-    JButton thirteen = new JButton("13"); JButton fourteen = new JButton("14");
-    JButton fifteen = new JButton("15");
+    JLabel winText = new JLabel(" ");
 
     public GameBase(){
 
@@ -32,15 +26,21 @@ public class GameBase extends JFrame {
         sidebar.add(newGame);
         sidebar.add(autoWin);
 
-        gamePanel.add(one); gamePanel.add(two); gamePanel.add(three);
-        gamePanel.add(four); gamePanel.add(five); gamePanel.add(six);
-        gamePanel.add(seven); gamePanel.add(eight); gamePanel.add(nine);
-        gamePanel.add(ten); gamePanel.add(eleven); gamePanel.add(twelve);
-        gamePanel.add(thirteen); gamePanel.add(fourteen); gamePanel.add(fifteen);
+        List<JButton> buttons = new ArrayList<>();
+        for(int i = 1; i <= 15; i++){
+            buttons.add(new JButton(String.valueOf(i)));
+        }
+        buttons.add(new JButton(""));
+
+        Collections.shuffle(buttons);
+
+        for(JButton button : buttons ){
+            gamePanel.add(button);
+        }
 
         bottomPanel.add(winText);
 
-        pack();
+        setSize(500,400);
         setVisible(true);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
