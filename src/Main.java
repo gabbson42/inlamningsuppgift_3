@@ -1,6 +1,3 @@
-public class Main {
-
-    static void main() {
-        GameBase game = new GameBase();
-    }
+void main() {
+    GameBase game = new GameBase();
 }
